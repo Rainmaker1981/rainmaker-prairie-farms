@@ -5,6 +5,16 @@
   <meta name="description" content="Seasonal eggs, vegetables, pickles, sourdough by request, and other goods from the Rainmaker Prairie Farms farmstand in Buffalo County, Nebraska.">
   <title>Farmstand | Rainmaker Prairie Farms</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .stand-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .stand-grid .section-heading,.stand-grid .bread {grid-column:1/-1}
+    .stand-grid .product-card {padding:1.25rem;min-width:0}
+    .product-photo {display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;margin-bottom:1rem}
+    .stand-grid h3 {margin:0}
+    .stand-grid .bread {min-height:0}
+  @media(max-width:850px){.stand-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:540px){.stand-grid{grid-template-columns:1fr}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -13,10 +23,16 @@
     <header class="page-hero page-hero-stand"><p class="eyebrow">The farmstand</p><h1>What the farm gives us, shared locally.</h1><p>Our selection follows the season. Some weeks the stand is full; other weeks we are waiting for the next harvest or laying cycle.</p></header>
     <section class="stand-grid section-pad" aria-labelledby="stand-heading">
       <div class="section-heading"><p class="eyebrow">What to expect</p><h2 id="stand-heading">Farm-grown and small-batch goods</h2><p>Contact us to confirm current availability before making a special trip.</p></div>
-      <article class="product-card"><span class="product-icon" aria-hidden="true">🥚</span><h3>Farm eggs</h3><p>Chicken and duck eggs when the flock and season allow.</p><span class="season-tag">Availability varies</span></article>
-      <article class="product-card"><span class="product-icon" aria-hidden="true">🥒</span><h3>Seasonal produce</h3><p>Vegetables from the garden, offered fresh as they are harvested.</p><span class="season-tag">In season</span></article>
-      <article class="product-card"><span class="product-icon" aria-hidden="true">🫙</span><h3>Pickles & preserves</h3><p>Small-batch goods made from farm produce as time and harvest permit.</p><span class="season-tag">Limited batches</span></article>
-      <article class="product-card"><span class="product-icon" aria-hidden="true">🍞</span><h3>Fresh baked artisan sourdough</h3><p>Small batch, big flavor. Available through Rainmaker Prairie Farms, prepared by <strong>Elemental Sourdough</strong>.</p><p>Classic · Roasted Garlic · Five Seed · Jalapeño Cheddar · Marble Rye · Italian Rye</p><span class="season-tag">Preorder available</span></article>
+      <article class="product-card"><img class="product-photo egg-carton-photo" loading="lazy" src="assets/stand/egg-carton-label.webp" alt="Rainmaker farm fresh eggs carton label with a basket of eggs" width="800" height="267"><h3>Farm eggs</h3><p>Chicken and duck eggs when the flock and season allow.</p></article>
+      <article class="product-card"><img class="product-photo" src="assets/stand/seasonal-produce.jpg" alt="Lettuce and tomato plants in a raised vegetable garden" width="640" height="640" loading="lazy"><h3>Seasonal produce</h3><p>Fresh vegetables as we harvest them.</p></article>
+      <article class="product-card"><img class="product-photo" src="assets/stand/dill-pickles.jpg" alt="Jar of dill pickle spears" width="640" height="640" loading="lazy"><h3>Dill pickles</h3></article>
+      <article class="product-card"><img class="product-photo" src="assets/stand/sweet-pickles.jpg" alt="Jar of sweet pickles" width="640" height="640" loading="lazy"><h3>Sweet pickles</h3></article>
+      <article class="product-card"><img class="product-photo" src="assets/stand/spicy-pickle-relish.jpg" alt="Jar of spicy pickle relish" width="640" height="640" loading="lazy"><h3>Spicy pickle relish</h3></article>
+      <article class="product-card"><img class="product-photo" src="assets/stand/jalapeno-jelly.jpg" alt="Jar of jalapeno jelly" width="640" height="640" loading="lazy"><h3>Jalapeño jelly</h3></article>
+      <article class="product-card"><img class="product-photo" src="assets/stand/cowboy-candy.jpg" alt="Jar of candied jalapeños" width="640" height="640" loading="lazy"><h3>Cowboy Candy</h3><p>Candied jalapeños</p></article>
+      <article class="product-card"><img class="product-photo" src="assets/stand/farm-hot-sauce.jpg" alt="Green fermented pepper sauce" width="640" height="640" loading="lazy"><h3>Farm hot sauce</h3><p>Fermented green pepper sauce</p></article>
+      <article class="product-card"><img class="product-photo" loading="lazy" src="assets/stand/prepared-horseradish.webp" alt="Jar of prepared horseradish with a Rainmaker Prairie Farms label on its black lid" width="720" height="540"><h3>Prepared horseradish</h3></article>
+      <article class="product-card bread"><h3>Fresh baked artisan sourdough</h3><p>Small batch, big flavor. Available through Rainmaker Prairie Farms, prepared by <strong>Elemental Sourdough</strong>.</p><p>Classic · Roasted Garlic · Five Seed · Jalapeño Cheddar · Marble Rye · Italian Rye</p><span class="season-tag">Preorder available</span></article>
     </section>
     <section class="section-pad" aria-labelledby="order-heading">
       <div class="section-heading"><p class="eyebrow">Farmstand preorders</p><h2 id="order-heading">Order farm goods together</h2><p>Request sourdough and other farm products in one order. We will confirm availability, pricing, and pickup details before your order is finalized. No payment is collected here.</p></div>

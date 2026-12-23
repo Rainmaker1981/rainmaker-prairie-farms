@@ -5,8 +5,8 @@ import worker, { discover } from '../worker.mjs';
 test('finds an active broadcast missing from uploads using live search', async () => {
   const original = globalThis.fetch;
   let calls = 0;
-  globalThis.fetch = async () => Response.json({ items: ++calls < 3 ? [] : [{
-    id: 'newlive1234', snippet: { channelId: 'UCNC_0PiZKPt8Nnd62q7qr5w', liveBroadcastContent: 'live' },
+  globalThis.fetch = async () => Response.json({ items: ++calls < 2 ? [] : [{
+    id: 'newlive1234', snippet: { channelId: 'UCqXK-nGKWXHLd_FS62HuZGQ', liveBroadcastContent: 'live' },
     status: { embeddable: true }, liveStreamingDetails: { actualStartTime: '2026-10-15T18:00:00Z' }
   }] });
   try {
@@ -18,7 +18,7 @@ test('finds an active broadcast missing from uploads using live search', async (
 
 test('discovery selects live embeddable channel broadcasts and excludes ended or foreign videos', async () => {
   const original = globalThis.fetch;
-  const video = (id, extra = {}) => ({ id, snippet: { channelId: 'UCNC_0PiZKPt8Nnd62q7qr5w', liveBroadcastContent: 'live' }, status: { embeddable: true }, liveStreamingDetails: { actualStartTime: '2026-10-15T12:00:00Z' }, ...extra });
+  const video = (id, extra = {}) => ({ id, snippet: { channelId: 'UCqXK-nGKWXHLd_FS62HuZGQ', liveBroadcastContent: 'live' }, status: { embeddable: true }, liveStreamingDetails: { actualStartTime: '2026-10-15T12:00:00Z' }, ...extra });
   globalThis.fetch = async url => Response.json({ items: url.pathname.endsWith('playlistItems') ? [{ contentDetails: { videoId: 'newlive1234' } }] : [
     video('ended123456', { liveStreamingDetails: { actualStartTime: '2026-10-15T13:00:00Z', actualEndTime: '2026-10-15T14:00:00Z' } }),
     video('foreign1234', { snippet: { channelId: 'another', liveBroadcastContent: 'live' } }),

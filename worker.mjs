@@ -1,5 +1,4 @@
-const CHANNEL = 'UCNC_0PiZKPt8Nnd62q7qr5w';
-const CURRENT = 'Hissi2La5kA';
+const CHANNEL = 'UCqXK-nGKWXHLd_FS62HuZGQ';
 const WATCH = `https://www.youtube.com/channel/${CHANNEL}/live`;
 
 async function youtube(resource, params, key) {
@@ -17,11 +16,11 @@ export async function discover(key, searchLive = async () => []) {
   const uploads = await youtube('playlistItems', {
     part: 'contentDetails', playlistId: `UU${CHANNEL.slice(2)}`, maxResults: '50'
   }, key);
-  const ids = [...new Set([CURRENT, ...uploads.map(item => item.contentDetails?.videoId)])]
+  const ids = [...new Set(uploads.map(item => item.contentDetails?.videoId))]
     .filter(id => /^[a-zA-Z0-9_-]{11}$/.test(id)).slice(0, 50);
-  let videos = await youtube('videos', {
+  let videos = ids.length ? await youtube('videos', {
     part: 'snippet,liveStreamingDetails,status', id: ids.join(',')
-  }, key);
+  }, key) : [];
   const active = video =>
     video.snippet?.channelId === CHANNEL &&
     video.snippet?.liveBroadcastContent === 'live' &&
@@ -50,14 +49,14 @@ export default {
       return Response.json({ status: 'unconfigured', videoId: null, watchUrl: WATCH }, { headers: { ...headers, 'Cache-Control': 'no-store' } });
     }
     // Canonical key prevents query strings from bypassing the edge cache.
-    const cacheKey = new Request(`${url.origin}/api/live`);
+    const cacheKey = new Request(`${url.origin}/_internal/youtube-live-v3`);
     const cached = await caches.default.match(cacheKey);
     if (cached) return cached;
     try {
       const searchLive = async () => {
         // Search has a separate, restrictive quota. Cache it for 15 minutes;
         // regular uploads-based discovery still runs every minute.
-        const searchKey = new Request(`${url.origin}/_internal/youtube-live-search-v1`);
+        const searchKey = new Request(`${url.origin}/_internal/youtube-live-search-v2`);
         const hit = await caches.default.match(searchKey);
         if (hit) return hit.json();
         const items = await youtube('search', {
